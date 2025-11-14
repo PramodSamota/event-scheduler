@@ -28,14 +28,13 @@ export const registerUser = async (req, res) => {
     }
     // hash the pass
     const hashedPassword = await bcrypt.hash(password, 10);
-    const verificationToken = crypto.randomBytes(32).toString("hex");
+    // const verificationToken = crypto.randomBytes(32).toString("hex");
 
     const user = await prisma.user.create({
       data: {
         name,
         email,
         password: hashedPassword,
-        verificationToken,
       },
     });
 

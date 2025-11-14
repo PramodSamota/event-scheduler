@@ -1,10 +1,9 @@
-import { prisma } from "../config/prismaClient.js";
+import prisma from "../config/db.js";
 
 export const createEvent = async (req, res) => {
   const { title, description, date, location } = req.body;
-  if (!title || !date)
-    return res.status(400).json({ error: "Missing required fields" });
-
+  if (!title) return res.status(400).json({ error: "Missing required fields" });
+  console.log("title", title);
   try {
     const event = await prisma.event.create({
       data: {
@@ -15,9 +14,12 @@ export const createEvent = async (req, res) => {
         createdBy: req.user.id,
       },
     });
-    res.json(event);
+    console.log("event", event);
+    res.status(201).json({ event, message: "Event created successfully" });
   } catch (err) {
-    res.status(500).json({ error: "Server error" });
+    res
+      .status(500)
+      .json({ message: "error doing envent creation", error: err });
   }
 };
 

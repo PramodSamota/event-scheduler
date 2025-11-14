@@ -9,6 +9,6 @@ const router = express.Router();
 
 router.get("/", getEvents);
 router.get("/:id", getEventById);
-router.post("/", auth, createEvent);
+router.post("/create", auth, createEvent);
 
 export default router;
