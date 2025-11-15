@@ -4,7 +4,7 @@ dotenv.config();
 
 export const auth = (req, res, next) => {
   const token = req.cookies.token; // 🔥 JWT from cookie
-
+  console.log("token", token);
   if (!token) return res.status(401).json({ error: "Not authenticated" });
 
   try {

@@ -171,3 +171,17 @@ export const getUserById = async (req, res) => {
     });
   }
 };
+
+export const me = async (req, res) => {
+  try {
+    const user = req.user;
+
+    res.status(200).json({ user, message: "User found successfully" });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      error,
+      message: "Failed to get user",
+    });
+  }
+};
