@@ -1,16 +1,36 @@
-# React + Vite
+# 🎨 Event Scheduler Frontend (React + Vite + Zustand + shadcn/ui)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 📘 Overview
 
-Currently, two official plugins are available:
+This is the **frontend client** for the Event Scheduler Web App.  
+It allows users to:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Sign up and log in
+- View all events
+- Create, edit, and delete events
+- Join or leave events (RSVP)
+- View event details with attendee list
+- Manage profile
+- Access dashboard to see their created events
+- Use dark mode and toast notifications
+- Navigate through a modern UI built with **shadcn/ui**
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🧱 Tech Stack
 
-## Expanding the ESLint configuration
+- **React (Vite)** — Frontend Framework
+- **Zustand** — State Management
+- **Axios** — API Communication
+- **shadcn/ui** — UI Components
+- **Radix UI** — Toasts, Dialogs
+- **Tailwind CSS v4** — Styling
+- **React Router DOM** — Routing
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## start with
+
+cd Frontend
+npm install
+npm run dev
