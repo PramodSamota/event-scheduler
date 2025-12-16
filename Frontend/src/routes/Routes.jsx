@@ -22,11 +22,18 @@ export default function AppRoutes() {
       {/* Public Pages */}
       <Route path="/" element={<Home />} />
       <Route path="/events" element={<EventsList />} />
-      <Route path="/events/:id" element={<EventDetails />} />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
 
       {/* Protected Pages */}
+      <Route
+        path="/events/:id"
+        element={
+          <PrivateRoute>
+            <EventDetails />
+          </PrivateRoute>
+        }
+      />
       <Route
         path="/profile"
         element={

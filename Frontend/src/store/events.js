@@ -28,7 +28,7 @@ export const useEvents = create((set) => ({
   },
 
   updateEvent: async (id, payload) => {
-    const res = await api.put(`/events/${id}`, payload);
+    const res = await api.put(`/events/update/${id}`, payload);
     set((s) => ({
       events: s.events.map((e) => (e.id === res.data.id ? res.data : e)),
     }));
@@ -36,7 +36,8 @@ export const useEvents = create((set) => ({
   },
 
   deleteEvent: async (id) => {
-    await api.delete(`/events/${id}`);
+    const res = await api.post(`/events/delete/${id}`);
+    console.log(res);
     set((s) => ({ events: s.events.filter((e) => e.id !== id) }));
   },
 
